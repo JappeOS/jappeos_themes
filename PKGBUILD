@@ -1,9 +1,9 @@
 # Maintainer: JappeOS
 
 pkgname=jappeos_themes
-pkgver=1.0.0
+pkgver=1.0.1
 _tag=main-v1.0.0-4
-pkgrel=4
+pkgrel=1
 pkgdesc="Default themes for JappeOS"
 arch=('any')
 url="https://github.com/JappeOS/$pkgname"

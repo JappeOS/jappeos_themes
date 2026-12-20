@@ -268,6 +268,7 @@ def make_theme(dark: bool, accent_foreground_text: str) -> dict:
             "accent": accent_surface,
             "accentForeground": accent_foreground_hex,
             "destructive": "0xFFE7000B",
+            "destructiveForeground": "0x00000000",
             "border": "0xFFE5E5E5",
             "input": transparent_from("0xFFE5E5E5"),
             "ring": "0xFFA1A1A1",
@@ -303,6 +304,7 @@ def make_theme(dark: bool, accent_foreground_text: str) -> dict:
             "accent": accent_surface,
             "accentForeground": accent_foreground_hex,
             "destructive": "0xFFFF6467",
+            "destructiveForeground": "0x00000000",
             "border": "0x1AFFFFFF",
             "input": transparent_from("0x26FFFFFF"),
             "ring": "0xFF737373",
@@ -322,7 +324,11 @@ def make_theme(dark: bool, accent_foreground_text: str) -> dict:
         }
 
     return {
-        "colorScheme": scheme,
+        # shadcn_flutter expects #AARRGGBB for both fixed and computed colors.
+        "colorScheme": {
+            key: value.replace("0x", "#", 1) if key != "brightness" else value
+            for key, value in scheme.items()
+        },
         "radius": radius,
         "surfaceOpacity": surface_opacity,
         "surfaceBlur": surface_blur,
