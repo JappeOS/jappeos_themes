@@ -17,7 +17,7 @@ jobs:
     needs: release
     uses: JappeOS/jappeos-workflows/.github/workflows/build-package.yml@main
     with:
-      package-name: jappeos-wallpapers
+      package-name: jappeos-themes
       channel: all
       commit-sha: ${{ needs.release.outputs.commit-sha }}
     secrets: inherit

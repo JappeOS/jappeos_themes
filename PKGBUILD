@@ -3,7 +3,7 @@
 pkgname=jappeos_themes
 pkgver=1.0.0
 _tag=main-v1.0.0-1
-pkgrel=1
+pkgrel=2
 pkgdesc="Default themes for JappeOS"
 arch=('any')
 url="https://github.com/JappeOS/$pkgname"
