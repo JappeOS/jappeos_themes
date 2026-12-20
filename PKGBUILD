@@ -2,7 +2,7 @@
 
 pkgname=jappeos_themes
 pkgver=1.0.0
-_tag=main-v1.0.0-3
+_tag=main-v1.0.0-4
 pkgrel=4
 pkgdesc="Default themes for JappeOS"
 arch=('any')
