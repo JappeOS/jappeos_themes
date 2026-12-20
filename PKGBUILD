@@ -3,7 +3,7 @@
 pkgname=jappeos_themes
 pkgver=1.0.0
 _tag=main-v1.0.0-2
-pkgrel=3
+pkgrel=4
 pkgdesc="Default themes for JappeOS"
 arch=('any')
 url="https://github.com/JappeOS/$pkgname"
@@ -18,6 +18,8 @@ package() {
   local themes_dir="$pkgdir/usr/share/jappeos/themes"
 
   install -dm755 "$themes_dir"
-  find -L "$_bundle" -maxdepth 1 -type f \( -iname '*.json' \) \
+  find "$_bundle" -maxdepth 1 -type f -iname '*.json' \
     -exec install -m644 -t "$themes_dir" '{}' +
+
+  ln -s jappeos-blackwhite.json "$themes_dir/default.json"
 }
